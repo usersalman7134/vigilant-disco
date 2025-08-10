@@ -1,0 +1,689 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0 0% 100%);
+  --foreground: hsl(210 25% 7.8431%);
+  --card: hsl(180 6.6667% 97.0588%);
+  --card-foreground: hsl(210 25% 7.8431%);
+  --popover: hsl(0 0% 100%);
+  --popover-foreground: hsl(210 25% 7.8431%);
+  --primary: hsl(203.8863 88.2845% 53.1373%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(210 25% 7.8431%);
+  --secondary-foreground: hsl(0 0% 100%);
+  --muted: hsl(240 1.9608% 90%);
+  --muted-foreground: hsl(210 25% 7.8431%);
+  --accent: hsl(211.5789 51.3514% 92.7451%);
+  --accent-foreground: hsl(203.8863 88.2845% 53.1373%);
+  --destructive: hsl(356.3033 90.5579% 54.3137%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(201.4286 30.4348% 90.9804%);
+  --input: hsl(200 23.0769% 97.4510%);
+  --ring: hsl(202.8169 89.1213% 53.1373%);
+  --chart-1: hsl(203.8863 88.2845% 53.1373%);
+  --chart-2: hsl(159.7826 100% 36.0784%);
+  --chart-3: hsl(42.0290 92.8251% 56.2745%);
+  --chart-4: hsl(147.1429 78.5047% 41.9608%);
+  --chart-5: hsl(341.4894 75.2000% 50.9804%);
+  --sidebar: hsl(180 6.6667% 97.0588%);
+  --sidebar-foreground: hsl(210 25% 7.8431%);
+  --sidebar-primary: hsl(203.8863 88.2845% 53.1373%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(211.5789 51.3514% 92.7451%);
+  --sidebar-accent-foreground: hsl(203.8863 88.2845% 53.1373%);
+  --sidebar-border: hsl(205.0000 25.0000% 90.5882%);
+  --sidebar-ring: hsl(202.8169 89.1213% 53.1373%);
+  --font-sans: Inter, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: 1.3rem;
+  --shadow-2xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-sm: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-md: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 2px 4px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-lg: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 4px 6px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 8px 10px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-2xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+  
+  /* Stream-specific color variables - matching design reference exactly */
+  --stream-bg: hsl(0 0% 10.1961%);
+  --stream-card: hsl(0 0% 17.6471%);
+  --stream-accent: hsl(194.5455 100% 50%);
+  --stream-success: hsl(142.1311 100% 55%);
+  --stream-warning: hsl(42.8571 100% 50%);
+  --stream-error: hsl(356.3033 90.5579% 54.3137%);
+  --stream-border: hsl(0 0% 25.0980%);
+  --stream-text: hsl(0 0% 72.1569%);
+}
+
+.dark {
+  --background: hsl(0 0% 0%);
+  --foreground: hsl(200 6.6667% 91.1765%);
+  --card: hsl(228 9.8039% 10%);
+  --card-foreground: hsl(0 0% 85.0980%);
+  --popover: hsl(0 0% 0%);
+  --popover-foreground: hsl(200 6.6667% 91.1765%);
+  --primary: hsl(203.7736 87.6033% 52.5490%);
+  --primary-foreground: hsl(0 0% 100%);
+  --secondary: hsl(195.0000 15.3846% 94.9020%);
+  --secondary-foreground: hsl(210 25% 7.8431%);
+  --muted: hsl(0 0% 9.4118%);
+  --muted-foreground: hsl(210 3.3898% 46.2745%);
+  --accent: hsl(205.7143 70% 7.8431%);
+  --accent-foreground: hsl(203.7736 87.6033% 52.5490%);
+  --destructive: hsl(356.3033 90.5579% 54.3137%);
+  --destructive-foreground: hsl(0 0% 100%);
+  --border: hsl(210 5.2632% 14.9020%);
+  --input: hsl(207.6923 27.6596% 18.4314%);
+  --ring: hsl(202.8169 89.1213% 53.1373%);
+  --chart-1: hsl(203.8863 88.2845% 53.1373%);
+  --chart-2: hsl(159.7826 100% 36.0784%);
+  --chart-3: hsl(42.0290 92.8251% 56.2745%);
+  --chart-4: hsl(147.1429 78.5047% 41.9608%);
+  --chart-5: hsl(341.4894 75.2000% 50.9804%);
+  --sidebar: hsl(228 9.8039% 10%);
+  --sidebar-foreground: hsl(0 0% 85.0980%);
+  --sidebar-primary: hsl(202.8169 89.1213% 53.1373%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(205.7143 70% 7.8431%);
+  --sidebar-accent-foreground: hsl(203.7736 87.6033% 52.5490%);
+  --sidebar-border: hsl(205.7143 15.7895% 26.0784%);
+  --sidebar-ring: hsl(202.8169 89.1213% 53.1373%);
+  --font-sans: Inter, sans-serif;
+  --font-serif: Georgia, serif;
+  --font-mono: Menlo, monospace;
+  --radius: 1.3rem;
+  --shadow-2xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-xs: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-sm: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 1px 2px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-md: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 2px 4px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-lg: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 4px 6px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00), 0px 8px 10px -1px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  --shadow-2xl: 0px 2px 0px 0px hsl(202.8169 89.1213% 53.1373% / 0.00);
+  
+  /* Stream-specific dark mode colors */
+  --stream-bg: hsl(0 0% 10.1961%);
+  --stream-card: hsl(0 0% 17.6471%);
+  --stream-accent: hsl(194.5455 100% 50%);
+  --stream-success: hsl(142.1311 100% 55%);
+  --stream-warning: hsl(42.8571 100% 50%);
+  --stream-error: hsl(356.3033 90.5579% 54.3137%);
+  --stream-border: hsl(0 0% 25.0980%);
+  --stream-text: hsl(0 0% 72.1569%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+}
+
+/* Stream-specific utility classes */
+.bg-stream-bg {
+  background-color: var(--stream-bg);
+}
+
+.bg-stream-card {
+  background-color: var(--stream-card);
+}
+
+.bg-stream-accent {
+  background-color: var(--stream-accent);
+}
+
+.bg-stream-success {
+  background-color: var(--stream-success);
+}
+
+.bg-stream-warning {
+  background-color: var(--stream-warning);
+}
+
+.bg-stream-error {
+  background-color: var(--stream-error);
+}
+
+.text-stream-accent {
+  color: var(--stream-accent);
+}
+
+.text-stream-success {
+  color: var(--stream-success);
+}
+
+.text-stream-warning {
+  color: var(--stream-warning);
+}
+
+.text-stream-error {
+  color: var(--stream-error);
+}
+
+.text-stream-text {
+  color: var(--stream-text);
+}
+
+.border-stream-border {
+  border-color: var(--stream-border);
+}
+
+.border-stream-accent {
+  border-color: var(--stream-accent);
+}
+
+.border-stream-success {
+  border-color: var(--stream-success);
+}
+
+.border-stream-warning {
+  border-color: var(--stream-warning);
+}
+
+.border-stream-error {
+  border-color: var(--stream-error);
+}
+
+.font-inter {
+  font-family: var(--font-sans);
+}
+
+/* Additional styling for better visual consistency with design */
+.aspect-video {
+  aspect-ratio: 16 / 9;
+}
+
+/* Custom scrollbar styling for logs */
+.bg-stream-bg::-webkit-scrollbar {
+  width: 8px;
+}
+
+.bg-stream-bg::-webkit-scrollbar-track {
+  background: var(--stream-bg);
+}
+
+.bg-stream-bg::-webkit-scrollbar-thumb {
+  background: var(--stream-border);
+  border-radius: 4px;
+}
+
+.bg-stream-bg::-webkit-scrollbar-thumb:hover {
+  background: var(--stream-text);
+}
+
+/* Ensure proper text contrast */
+.placeholder-stream-text::placeholder {
+  color: var(--stream-text);
+  opacity: 0.7;
+}
+
+/* Animation for status indicators */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Focus states for better accessibility */
+.focus\:border-stream-accent:focus {
+  border-color: var(--stream-accent);
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.2);
+}
+
+/* Hover states for interactive elements */
+.hover\:bg-blue-400:hover {
+  background-color: hsl(200 94.4% 64.3%);
+}
+
+.hover\:bg-gray-600:hover {
+  background-color: hsl(220 8.9% 46.1%);
+}
+
+/* Enhanced button hover effects matching design */
+.bg-stream-accent:hover {
+  background-color: hsl(194.5455 100% 60%);
+  transform: scale(1.05);
+  transition: all 0.2s ease-in-out;
+}
+
+/* Card hover effects for better interactivity */
+.bg-stream-card:hover {
+  background-color: hsl(0 0% 19%);
+  transition: background-color 0.2s ease-in-out;
+}
+
+/* Input focus effects */
+input:focus, select:focus, textarea:focus {
+  border-color: var(--stream-accent);
+  box-shadow: 0 0 0 2px rgba(0, 212, 255, 0.1);
+  outline: none;
+}
+
+/* Switch component styling for stream theme */
+.data-\[state\=checked\]\:bg-stream-accent[data-state="checked"] {
+  background-color: var(--stream-accent);
+}
+
+/* Notification styling enhancements */
+.bg-stream-error.bg-opacity-20 {
+  background-color: rgba(255, 71, 87, 0.2);
+}
+
+.bg-stream-warning.bg-opacity-20 {
+  background-color: rgba(255, 184, 0, 0.2);
+}
+
+.bg-stream-success.bg-opacity-20 {
+  background-color: rgba(0, 255, 136, 0.2);
+}
+
+.bg-stream-accent.bg-opacity-20 {
+  background-color: rgba(0, 212, 255, 0.2);
+}
+
+/* Enhanced typography for streaming interface */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+/* Ensure proper font loading and fallbacks */
+@supports (font-variation-settings: normal) {
+  .font-inter {
+    font-family: 'Inter var', var(--font-sans);
+  }
+}
+
+/* Loading states */
+.loading-pulse {
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Status indicator animations */
+.status-connecting {
+  animation: pulse 1s ease-in-out infinite;
+}
+
+/* Custom slider styling for stream controls */
+input[type="range"] {
+  -webkit-appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--stream-border);
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--stream-accent);
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--stream-accent);
+  cursor: pointer;
+  border: none;
+}
+
+/* Mobile responsiveness for streaming interface */
+@media (max-width: 768px) {
+  .aspect-video {
+    height: 200px;
+  }
+  
+  .grid-cols-1.lg\:grid-cols-2 {
+    grid-template-columns: 1fr;
+  }
+  
+  .grid-cols-1.xl\:grid-cols-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  :root {
+    --stream-accent: hsl(194.5455 100% 60%);
+    --stream-border: hsl(0 0% 40%);
+    --stream-text: hsl(0 0% 85%);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse,
+  .status-connecting,
+  .loading-pulse {
+    animation: none;
+  }
+  
+  .bg-stream-accent:hover {
+    transform: none;
+  }
+}
+
+/* Toggle/Switch animations and styling */
+.data-\[state\=checked\]\:after\:translate-x-full[data-state="checked"]:after {
+  transform: translateX(100%);
+}
+
+.after\:absolute:after {
+  position: absolute;
+}
+
+.after\:top-\[2px\]:after {
+  top: 2px;
+}
+
+.after\:left-\[2px\]:after {
+  left: 2px;
+}
+
+.after\:bg-white:after {
+  background-color: white;
+}
+
+.after\:rounded-full:after {
+  border-radius: 50%;
+}
+
+.after\:h-5:after {
+  height: 1.25rem;
+}
+
+.after\:w-5:after {
+  width: 1.25rem;
+}
+
+.after\:transition-all:after {
+  transition: all 0.2s ease-in-out;
+}
+
+.after\:content-\[\'\'\]:after {
+  content: '';
+}
+
+/* Professional streaming theme enhancements */
+.streaming-interface {
+  background: linear-gradient(135deg, var(--stream-bg) 0%, hsl(0 0% 8%) 100%);
+  min-height: 100vh;
+}
+
+/* Glass morphism effect for cards */
+.glass-card {
+  background: rgba(45, 45, 45, 0.8);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Enhanced button states for professional appearance */
+.btn-primary {
+  background: linear-gradient(135deg, var(--stream-accent) 0%, hsl(194.5455 100% 40%) 100%);
+  color: black;
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, hsl(194.5455 100% 60%) 0%, var(--stream-accent) 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 212, 255, 0.3);
+}
+
+/* Status indicator with glow effect */
+.status-indicator {
+  position: relative;
+}
+
+.status-indicator::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: inherit;
+  filter: blur(4px);
+  opacity: 0.6;
+  animation: pulse 2s infinite;
+}
+
+/* Stream quality badge styling */
+.quality-badge {
+  background: rgba(0, 212, 255, 0.1);
+  border: 1px solid rgba(0, 212, 255, 0.3);
+  color: var(--stream-accent);
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Console terminal styling */
+.terminal-output {
+  font-family: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
+  line-height: 1.4;
+}
+
+.terminal-output .log-entry {
+  padding: 2px 0;
+  word-break: break-all;
+}
+
+.terminal-output .log-timestamp {
+  color: var(--stream-text);
+  opacity: 0.8;
+}
+
+.terminal-output .log-level-info {
+  color: var(--stream-accent);
+  font-weight: 500;
+}
+
+.terminal-output .log-level-warn {
+  color: var(--stream-warning);
+  font-weight: 500;
+}
+
+.terminal-output .log-level-error {
+  color: var(--stream-error);
+  font-weight: 500;
+}
+
+/* Enhanced form controls */
+.form-control {
+  background: var(--stream-bg);
+  border: 1px solid var(--stream-border);
+  color: white;
+  transition: all 0.2s ease-in-out;
+}
+
+.form-control:focus {
+  border-color: var(--stream-accent);
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+  outline: none;
+}
+
+.form-control::placeholder {
+  color: var(--stream-text);
+  opacity: 0.6;
+}
+
+/* Statistics cards with hover effects */
+.stat-card {
+  background: var(--stream-card);
+  border: 1px solid var(--stream-border);
+  transition: all 0.2s ease-in-out;
+}
+
+.stat-card:hover {
+  border-color: var(--stream-accent);
+  background: rgba(45, 45, 45, 0.9);
+  transform: translateY(-1px);
+}
+
+/* Progress bars and indicators */
+.progress-bar {
+  background: var(--stream-border);
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: linear-gradient(90deg, var(--stream-accent) 0%, var(--stream-success) 100%);
+  height: 100%;
+  transition: width 0.3s ease-in-out;
+}
+
+/* Notification animations */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.notification-enter {
+  animation: slideInRight 0.3s ease-out;
+}
+
+.notification-exit {
+  animation: slideOutRight 0.3s ease-out;
+}
+
+/* Video preview frame styling */
+.video-frame {
+  background: radial-gradient(circle at center, hsl(0 0% 15%) 0%, var(--stream-bg) 100%);
+  border: 2px dashed var(--stream-border);
+}
+
+.video-frame.active {
+  border-color: var(--stream-success);
+  border-style: solid;
+  background: black;
+}
+
+/* Stream overlay information */
+.stream-overlay {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+/* Enhanced dropdown and select styling */
+.dropdown-content {
+  background: var(--stream-card);
+  border: 1px solid var(--stream-border);
+  border-radius: 8px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.dropdown-item {
+  color: white;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.dropdown-item:hover {
+  background: rgba(0, 212, 255, 0.1);
+  color: var(--stream-accent);
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 640px) {
+  .mobile-stack {
+    flex-direction: column;
+  }
+  
+  .mobile-full {
+    width: 100%;
+  }
+  
+  .text-mobile-sm {
+    font-size: 0.875rem;
+  }
+  
+  .p-mobile-2 {
+    padding: 0.5rem;
+  }
+}
+
+/* Loading and skeleton states */
+.skeleton {
+  background: linear-gradient(90deg, var(--stream-card) 25%, var(--stream-border) 50%, var(--stream-card) 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: no-preference) {
+  .smooth-transition {
+    transition: all 0.2s ease-in-out;
+  }
+}
+
+/* Focus indicators for keyboard navigation */
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--stream-accent);
+  outline-offset: 2px;
+}
+
+/* High DPI display optimizations */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .sharp-rendering {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
