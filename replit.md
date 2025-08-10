@@ -9,6 +9,8 @@ The system is designed to handle RTMP stream processing with features like autom
 ## User Preferences
 
 Preferred communication style: Simple, everyday language.
+Target platform: Originally requested Android APK, now interested in private server deployment.
+Deployment preference: Private server hosting with production-ready configuration.
 
 ## System Architecture
 
